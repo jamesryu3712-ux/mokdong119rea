@@ -72,6 +72,11 @@ dl{margin-top:18px}
 dl div{display:grid;grid-template-columns:6em 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--green-pale)}
 dl div:last-child{border-bottom:1px solid var(--green-pale)}
 dt{color:var(--green);font-weight:700}
+.pick{margin-top:24px}
+.btn-pick{width:100%;max-width:260px;border:0;cursor:pointer;font-family:inherit;background:var(--gold);color:var(--ink)}
+.btn-pick:hover{background:#B67A22}
+.pick-out{margin-top:16px;padding:14px 16px;border-left:6px solid var(--gold);background:var(--green-pale);max-width:none}
+.pick-out strong{display:block;font-size:22px;font-weight:900;letter-spacing:-.03em}
 .visit{border-top:6px solid var(--green)}
 .visit .wrap{padding-top:56px;padding-bottom:56px}
 .place{margin-top:14px;font-size:20px;font-weight:700;line-height:1.6}
@@ -208,6 +213,10 @@ footer .wrap{padding-top:24px;padding-bottom:24px}
         <div><dt>거래</dt><dd>매매, 전세, 월세 등</dd></div>
         <div><dt>중개보수</dt><dd>법정 요율</dd></div>
       </dl>
+      <div class="pick">
+        <button type="button" class="btn btn-pick" id="pick-btn">오늘의 추천</button>
+        <p class="pick-out" id="pick-out" aria-live="polite" hidden></p>
+      </div>
     </section>
 
     <section id="story">
@@ -247,5 +256,24 @@ footer .wrap{padding-top:24px;padding-bottom:24px}
 
 <footer><div class="wrap">목동119공인중개사사무소</div></footer>
 
+<script>
+(function(){
+  /* 가게정보.md의 대표 상품과 가격. 가격은 "중개보수는 법정 요율"만 적혀 있다 */
+  var items=['아파트','주택','상가','건물'];
+  var price='중개보수는 법정 요율';
+  var last=-1;
+  var btn=document.getElementById('pick-btn');
+  var out=document.getElementById('pick-out');
+  btn.addEventListener('click',function(){
+    var i;
+    do{i=Math.floor(Math.random()*items.length)}while(i===last);
+    last=i;
+    out.innerHTML='<strong></strong><span></span>';
+    out.firstChild.textContent=items[i];
+    out.lastChild.textContent=price;
+    out.hidden=false;
+  });
+})();
+</script>
 </body>
 </html>
