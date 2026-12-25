@@ -127,8 +127,29 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
   .marquee-track{width:auto;justify-content:center;flex-wrap:wrap}
   .marquee-track .copy{display:none}
 }
+
+/* 효과 설정(연습용): 내 컴퓨터에서 열었을 때만 쓴다 */
+.off-fade .art-box .art,.off-slide .hero-text>*,.off-mask .brand-name,.off-marquee .marquee-track{animation:none!important}
+.off-typing .type i{animation:none!important;opacity:1!important}
+.off-parallax .art-box .art{scale:1!important;translate:none!important}
+.off-sticky header.top{position:static}
+.off-lift .tile:hover,.off-lift .card:hover{transform:none!important;box-shadow:none!important}
+.fx{position:fixed;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:7;font-size:14px}
+.fx summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 14px;border-radius:999px;background:#0B2E59;color:#fff;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.fx summary::-webkit-details-marker{display:none}
+.fx div{position:absolute;right:0;bottom:52px;width:190px;max-height:60vh;overflow:auto;background:#fff;border:1px solid #CFE0F4;border-radius:14px;padding:6px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.fx label{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:36px}
+.fx input{width:18px;height:18px}
+@media (min-width:1000px){.fx{bottom:16px}}
 </style>
 <script>
+// 내 컴퓨터(파일로 열기, localhost)에서만 true. 배포한 주소에서는 설정 버튼이 생기지 않는다
+var FX_LOCAL = ['file:', 'claude-preview-page:'].indexOf(location.protocol) !== -1 || ['localhost', '127.0.0.1'].indexOf(location.hostname) !== -1;
+var FX_OFF = [];
+if (FX_LOCAL) {
+  try { FX_OFF = JSON.parse(localStorage.getItem('fx-off')) || []; } catch (e) {}
+  FX_OFF.forEach(function (n) { document.documentElement.classList.add('off-' + n); });
+}
 if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
 </script>
 </head>
@@ -291,6 +312,7 @@ if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)
   if (!root.classList.contains('anim')) return;
 
   // 타이핑: 글자를 하나씩 나타낸다 (자리는 미리 잡아 화면이 밀리지 않게)
+  function on(name) { return FX_OFF.indexOf(name) === -1; }
   var type = document.querySelector('.type'), text = type.textContent;
   type.setAttribute('aria-label', text);
   type.textContent = '';
@@ -313,12 +335,12 @@ if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)
       setTimeout(function () { el.style.transitionDelay = ''; el.classList.remove('reveal', 'in'); }, 1400);
     });
   }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.tile').forEach(function (el, i) { el.style.transitionDelay = (i * 0.12) + 's'; el.classList.add('reveal'); io.observe(el); });
-  document.querySelectorAll('.sec:not(#products), .story').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+  if (on('stagger')) document.querySelectorAll('.tile').forEach(function (el, i) { el.style.transitionDelay = (i * 0.12) + 's'; el.classList.add('reveal'); io.observe(el); });
+  if (on('reveal')) document.querySelectorAll('.sec:not(#products), .story').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
 
   // 카운트업: 0에서 목표 숫자까지
   var num = document.querySelector('[data-count]'), goal = Number(num.dataset.count);
-  num.textContent = '0';
+  if (on('count')) num.textContent = '0';
   var countIo = new IntersectionObserver(function (entries) {
     if (!entries[0].isIntersecting) return;
     countIo.disconnect();
@@ -330,7 +352,7 @@ if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)
       if (p < 1) requestAnimationFrame(step);
     });
   }, { threshold: 1 });
-  countIo.observe(num);
+  if (on('count')) countIo.observe(num);
 
   // 패럴랙스: 첫 화면 사진이 글보다 천천히 움직인다
   var box = document.querySelector('.art-box'), img = box.querySelector('.art'), waiting = false;
@@ -339,12 +361,12 @@ if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)
     var max = box.offsetHeight * 0.04;
     img.style.translate = '0 ' + Math.min(window.scrollY * 0.12, max) + 'px';
   }
-  window.addEventListener('scroll', function () {
+  if (on('parallax')) window.addEventListener('scroll', function () {
     if (!waiting) { waiting = true; requestAnimationFrame(parallax); }
   }, { passive: true });
 
   // 마그네틱 버튼: 마우스가 있는 기기에서만
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  if (on('magnetic') && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.querySelectorAll('.magnetic').forEach(function (b) {
       b.addEventListener('mousemove', function (e) {
         var r = b.getBoundingClientRect();
@@ -353,6 +375,33 @@ if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)
       b.addEventListener('mouseleave', function () { b.style.transform = ''; });
     });
   }
+})();
+
+// 효과 설정 버튼 (연습용, 내 컴퓨터에서만)
+(function () {
+  if (!FX_LOCAL) return;
+  var names = [['fade', '페이드 인'], ['slide', '슬라이드 업'], ['stagger', '스태거'], ['parallax', '패럴랙스'], ['reveal', '스크롤 리빌'], ['sticky', '스티키 메뉴'], ['lift', '호버 리프트'], ['magnetic', '마그네틱 버튼'], ['marquee', '마퀴'], ['count', '카운트업'], ['typing', '타이핑'], ['mask', '마스크 리빌']];
+  var box = document.createElement('details'), list = document.createElement('div');
+  box.className = 'fx';
+  box.innerHTML = '<summary>효과 설정</summary>';
+  try { box.open = sessionStorage.getItem('fx-open') === '1'; } catch (e) {}
+  box.addEventListener('toggle', function () { try { sessionStorage.setItem('fx-open', box.open ? '1' : '0'); } catch (e) {} });
+  if (!document.documentElement.classList.contains('anim')) list.insertAdjacentHTML('beforeend', '<p>동작 줄이기가 켜져 있어 움직임은 꺼진 상태입니다.</p>');
+  names.forEach(function (n) {
+    var label = document.createElement('label'), input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = FX_OFF.indexOf(n[0]) === -1;
+    input.addEventListener('change', function () {
+      var off = FX_OFF.filter(function (x) { return x !== n[0]; });
+      if (!input.checked) off.push(n[0]);
+      try { localStorage.setItem('fx-off', JSON.stringify(off)); } catch (e) {}
+      location.reload(); // 처음부터 다시 보여 준다
+    });
+    label.append(n[1], input);
+    list.appendChild(label);
+  });
+  box.appendChild(list);
+  document.body.appendChild(box);
 })();
 </script>
 </body>
