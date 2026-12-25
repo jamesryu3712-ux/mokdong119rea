@@ -85,7 +85,52 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
   .story{background:none;margin-top:0;padding-top:24px}
   footer{padding:28px max(32px,calc((100vw - 1056px)/2))}
 }
+
+/* 움직임 효과: 기본 모양 */
+.art-box{order:-1;width:calc(100% + 40px);margin:0 -20px;overflow:hidden}
+.hero .art-box .art{width:100%;margin:0;border-radius:0}
+.count{display:flex;align-items:baseline;gap:6px;color:#0B2E59;font-weight:700;font-size:18px}
+.count b{font-size:40px;line-height:1.2;font-weight:800;color:#0A5DB5;font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
+.marquee{overflow:hidden;background:#EEF5FD;border-top:1px solid #CFE0F4;padding:14px 0;color:#0A5DB5;font-weight:800;font-size:20px;white-space:nowrap}
+.marquee-track{display:flex;width:max-content}
+.marquee-track span{padding-right:28px}
+.tile,.card,.btn{transition:transform .25s ease,box-shadow .25s ease,opacity .6s ease,translate .6s ease}
+@media (min-width:1000px){
+  .art-box{order:0;width:100%;margin:0 0 40px;border-radius:16px}
+}
+
+/* 움직임 효과: 동작 줄이기가 꺼져 있을 때만 .anim 이 붙는다 */
+.anim .art-box .art{animation:fade-in 1.4s ease both;scale:1.08;will-change:translate}
+.anim .hero-text>*{animation:slide-up .8s ease both}
+.anim .hero-text>:nth-child(2){animation-delay:.12s}
+.anim .hero-text>:nth-child(3){animation-delay:.24s}
+.anim .hero-text>:nth-child(4){animation-delay:.36s}
+.anim .hero-text>:nth-child(5){animation-delay:.48s}
+.anim .brand-name{animation:curtain 1.1s cubic-bezier(.7,0,.2,1) .2s both}
+.anim .type i{font-style:normal;opacity:0;animation:fade-in .01s linear forwards}
+.anim .reveal{opacity:0;translate:0 28px}
+.anim .reveal.in{opacity:1;translate:0 0}
+.anim .sec,.anim .story{transition:opacity .7s ease,translate .7s ease}
+.anim .marquee-track{animation:marquee 22s linear infinite}
+.anim .marquee:hover .marquee-track{animation-play-state:paused}
+@media (hover:hover){
+  .anim .tile:hover,.anim .card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(11,46,89,.14)}
+}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes slide-up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes curtain{from{clip-path:inset(0 50%)}to{clip-path:inset(0 0)}}
+@keyframes marquee{to{translate:-50% 0}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tile,.card,.btn{transition:none}
+  .marquee{white-space:normal;text-align:center}
+  .marquee-track{width:auto;justify-content:center;flex-wrap:wrap}
+  .marquee-track .copy{display:none}
+}
 </style>
+<script>
+if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+</script>
 </head>
 <body>
 
@@ -93,7 +138,7 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
   <div class="top-in">
     <div class="brand">
       <img src="images/logo.jpg" alt="목동119 로고" width="44" height="44" style="border-radius:10px">
-      <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:19px;color:#0B2E59">목동119부동산</span><span style="font-size:11px;font-weight:500;color:#3E4C44;white-space:nowrap">목동119공인중개사사무소</span></span>
+      <span style="display:flex;flex-direction:column;line-height:1.3"><span class="brand-name" style="font-size:19px;color:#0B2E59">목동119부동산</span><span style="font-size:11px;font-weight:500;color:#3E4C44;white-space:nowrap">목동119공인중개사사무소</span></span>
     </div>
     <a class="yt" href="https://www.youtube.com/@md119rea" target="_blank" rel="noopener" aria-label="목동119부동산 유튜브 채널"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="4" fill="#E62117"/><path d="M9 4.5 15 8l-6 3.5z" fill="#fff"/></svg>목동119부동산</a>
     <nav class="menu" aria-label="주요 메뉴">
@@ -112,7 +157,7 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
 <div class="hero hero-band">
   <div class="hero-in">
     <div class="hero-text">
-      <h1>목동힐스테이트 정문 앞,<br>책임중개 · 친절상담</h1>
+      <h1>목동힐스테이트 정문 앞,<br><span class="type">책임중개 · 친절상담</span></h1>
       <p class="sub">서울 양천구 신정동 · 공인중개사 대표 유재경</p>
       <p class="sub" style="font-size:14px;margin-top:-8px">오시는 길 : 목동힐스테이트 아파트 정문 앞 (2호선 신정네거리역 4번출구)</p>
       <p id="status" class="status" role="status" aria-live="polite"><span class="dot"></span><span id="status-text">영업시간 평일·토요일 9:30~19:00</span></p>
@@ -121,10 +166,10 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F2A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
           02-2649-8989
         </a>
-        <a class="btn" style="background:#fff;color:#0B2E59" href="https://pf.kakao.com/_QxesDK" target="_blank" rel="noopener">카카오톡 상담</a>
+        <a class="btn magnetic" style="background:#fff;color:#0B2E59" href="https://pf.kakao.com/_QxesDK" target="_blank" rel="noopener" aria-label="카카오톡으로 상담 예약하기">예약하기</a>
       </div>
     </div>
-    <img class="art" src="images/hero.jpg" alt="목동119부동산 간판과 입구">
+    <div class="art-box"><img class="art" src="images/hero.jpg" alt="목동119부동산 간판과 입구"></div>
   </div>
 </div>
 
@@ -159,6 +204,7 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
 <section class="story">
   <h2>서울특별시<br>글로벌부동산 중개사무소</h2>
   <p style="word-break:keep-all">2020년부터 부동산 중개업을 해 왔습니다.<br>목동힐스테이트, 목동 10단지 아파트 및<br>주변 주택, 상가, 건물 등을 찾는 분들께<br>항상 정성껏 최선을 다하고 있습니다.</p>
+  <p class="count"><b data-count="2020">2020</b>년부터 함께해 온 중개</p>
   <div class="card">
     <img src="images/global.jpg" alt="Mokdong 119 Real Estate Agency 로고" width="128" height="128" style="border-radius:16px;flex:none">
     <div><b style="color:#0A5DB5"><span lang="en">English (Global)<br>Real Estate<br>Consulting &amp; Deals<br>Always Available</span></b></div>
@@ -182,6 +228,13 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
 </div>
 </div>
 </main>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>아파트 · 주택 · 상가 · 건물 · 매매 · 전세 · 월세 ·</span>
+    <span class="copy" aria-hidden="true">아파트 · 주택 · 상가 · 건물 · 매매 · 전세 · 월세 ·</span>
+  </div>
+</div>
 
 <footer>
   <b>목동119공인중개사사무소</b>
@@ -230,6 +283,76 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
   }
   update();
   setInterval(update, 30000);
+})();
+
+// 움직임 효과 (동작 줄이기가 켜져 있으면 실행하지 않는다)
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('anim')) return;
+
+  // 타이핑: 글자를 하나씩 나타낸다 (자리는 미리 잡아 화면이 밀리지 않게)
+  var type = document.querySelector('.type'), text = type.textContent;
+  type.setAttribute('aria-label', text);
+  type.textContent = '';
+  Array.from(text).forEach(function (ch, i) {
+    var s = document.createElement('i');
+    s.textContent = ch;
+    s.setAttribute('aria-hidden', 'true');
+    s.style.animationDelay = (0.7 + i * 0.11) + 's';
+    type.appendChild(s);
+  });
+
+  // 스크롤 리빌과 매물 카드 스태거
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      io.unobserve(el);
+      el.classList.add('in');
+      // 나타난 뒤에는 지연을 없애 호버가 바로 반응하게
+      setTimeout(function () { el.style.transitionDelay = ''; el.classList.remove('reveal', 'in'); }, 1400);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.tile').forEach(function (el, i) { el.style.transitionDelay = (i * 0.12) + 's'; el.classList.add('reveal'); io.observe(el); });
+  document.querySelectorAll('.sec:not(#products), .story').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+
+  // 카운트업: 0에서 목표 숫자까지
+  var num = document.querySelector('[data-count]'), goal = Number(num.dataset.count);
+  num.textContent = '0';
+  var countIo = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    countIo.disconnect();
+    var start = null;
+    requestAnimationFrame(function step(t) {
+      if (start === null) start = t;
+      var p = Math.min((t - start) / 1600, 1);
+      num.textContent = Math.round(goal * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    });
+  }, { threshold: 1 });
+  countIo.observe(num);
+
+  // 패럴랙스: 첫 화면 사진이 글보다 천천히 움직인다
+  var box = document.querySelector('.art-box'), img = box.querySelector('.art'), waiting = false;
+  function parallax() {
+    waiting = false;
+    var max = box.offsetHeight * 0.04;
+    img.style.translate = '0 ' + Math.min(window.scrollY * 0.12, max) + 'px';
+  }
+  window.addEventListener('scroll', function () {
+    if (!waiting) { waiting = true; requestAnimationFrame(parallax); }
+  }, { passive: true });
+
+  // 마그네틱 버튼: 마우스가 있는 기기에서만
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.magnetic').forEach(function (b) {
+      b.addEventListener('mousemove', function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * 0.12 + 'px,' + (e.clientY - r.top - r.height / 2) * 0.2 + 'px)';
+      });
+      b.addEventListener('mouseleave', function () { b.style.transform = ''; });
+    });
+  }
 })();
 </script>
 </body>
