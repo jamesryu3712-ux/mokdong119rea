@@ -1,2 +1,5 @@
 올릴것/
 images/KakaoTalk_*
+
+.vercel
+.env*
