@@ -91,9 +91,6 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
 .hero .art-box .art{width:100%;margin:0;border-radius:0}
 .count{display:flex;align-items:baseline;gap:6px;color:#0B2E59;font-weight:700;font-size:18px}
 .count b{font-size:40px;line-height:1.2;font-weight:800;color:#0A5DB5;font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
-.marquee{overflow:hidden;background:#EEF5FD;border-top:1px solid #CFE0F4;padding:14px 0;color:#0A5DB5;font-weight:800;font-size:20px;white-space:nowrap}
-.marquee-track{display:flex;width:max-content}
-.marquee-track span{padding-right:28px}
 .tile,.card,.btn{transition:transform .25s ease,box-shadow .25s ease,opacity .6s ease,translate .6s ease}
 @media (min-width:1000px){
   .art-box{order:0;width:100%;margin:0 0 40px;border-radius:16px}
@@ -111,8 +108,6 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
 .anim .reveal{opacity:0;translate:0 28px}
 .anim .reveal.in{opacity:1;translate:0 0}
 .anim .sec,.anim .story{transition:opacity .7s ease,translate .7s ease}
-.anim .marquee-track{animation:marquee 22s linear infinite}
-.anim .marquee:hover .marquee-track{animation-play-state:paused}
 @media (hover:hover){
   .anim .tile:hover,.anim .card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(11,46,89,.14)}
 }
@@ -128,13 +123,9 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
 @keyframes fade-in{from{opacity:0}to{opacity:1}}
 @keyframes slide-up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 @keyframes curtain{from{clip-path:inset(0 50%)}to{clip-path:inset(0 0)}}
-@keyframes marquee{to{translate:-50% 0}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .tile,.card,.btn{transition:none}
-  .marquee{white-space:normal;text-align:center}
-  .marquee-track{width:auto;justify-content:center;flex-wrap:wrap}
-  .marquee-track .copy{display:none}
 }
 
 /* 효과 설정(연습용): 내 컴퓨터에서 열었을 때만 쓴다 */
@@ -156,7 +147,7 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
 var FX_LOCAL = ['file:', 'claude-preview-page:'].indexOf(location.protocol) !== -1 || ['localhost', '127.0.0.1'].indexOf(location.hostname) !== -1;
 var FX_OFF = [];
 if (FX_LOCAL) {
-  try { FX_OFF = (JSON.parse(localStorage.getItem('fx-off')) || []).filter(function (n) { return n !== 'marquee'; }); } catch (e) {}
+  try { FX_OFF = JSON.parse(localStorage.getItem('fx-off')) || []; } catch (e) {}
   FX_OFF.forEach(function (n) { document.documentElement.classList.add('off-' + n); });
 }
 if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
@@ -258,13 +249,6 @@ if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)
 </div>
 </div>
 </main>
-
-<div class="marquee">
-  <div class="marquee-track">
-    <span>아파트 · 주택 · 상가 · 건물 · 매매 · 전세 · 월세 ·</span>
-    <span class="copy" aria-hidden="true">아파트 · 주택 · 상가 · 건물 · 매매 · 전세 · 월세 ·</span>
-  </div>
-</div>
 
 <footer>
   <b>목동119공인중개사사무소</b>
