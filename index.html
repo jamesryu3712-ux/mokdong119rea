@@ -273,30 +273,51 @@ if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)
 </nav>
 
 <script>
-// 영업시간: 평일·토요일 9:30~19:00, 일요일 휴무 (한국 시간 기준)
+// 영업시간: 평일·토요일 9:30~19:00, 일요일 및 공휴일 휴무 (한국 시간 기준)
 (function () {
   var OPEN = 9 * 60 + 30, CLOSE = 19 * 60;
   var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  var HOLIDAY_URL = 'https://mokdong119-homepage.vercel.app/api/holidays';
+  // 공휴일 정보를 못 가져올 때를 위한 날짜 고정 공휴일 (설날·추석·대체공휴일은 API로만 알 수 있다)
+  var FIXED = { '0101': '1월 1일', '0301': '삼일절', '0505': '어린이날', '0606': '현충일', '0815': '광복절', '1003': '개천절', '1009': '한글날', '1225': '기독탄신일' };
+  var holidays = {};
   function seoulNow() {
-    var p = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+    var p = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
     var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
-    var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(o.weekday);
-    return { day: wd, min: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
+    return { y: +o.year, m: +o.month, d: +o.day, min: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
+  }
+  // 오늘부터 i일 뒤의 날짜 정보
+  function dayAt(n, i) {
+    var t = new Date(Date.UTC(n.y, n.m - 1, n.d + i));
+    var key = t.toISOString().slice(0, 10).replace(/-/g, '');
+    var holiday = holidays[key] || FIXED[key.slice(4)] || '';
+    return { month: t.getUTCMonth() + 1, date: t.getUTCDate(), day: t.getUTCDay(), holiday: holiday, off: t.getUTCDay() === 0 || !!holiday };
+  }
+  function nextOpen(n) {
+    for (var i = 1; i <= 14; i++) {
+      var x = dayAt(n, i);
+      if (!x.off) return (i === 1 ? '내일' : x.month + '월 ' + x.date + '일(' + DAYS[x.day] + ')') + ' 9:30에 문을 엽니다';
+    }
+    return '';
   }
   function update() {
-    var n = seoulNow(), box = document.getElementById('status'), t = document.getElementById('status-text'), msg, open = false;
-    if (n.day !== 0 && n.min >= OPEN && n.min < CLOSE) { open = true; msg = '지금 영업 중 · 19:00까지'; }
-    else if (n.day !== 0 && n.min < OPEN) msg = '영업 전 · 오늘 9:30에 문을 엽니다';
-    else if (n.day === 6) msg = '오늘 영업 종료 · 월요일 9:30에 문을 엽니다';
-    else if (n.day === 0) msg = '오늘은 일요일 휴무 · 월요일 9:30에 문을 엽니다';
-    else msg = '오늘 영업 종료 · 내일 9:30에 문을 엽니다';
+    var n = seoulNow(), today = dayAt(n, 0), box = document.getElementById('status'), t = document.getElementById('status-text'), msg, open = false;
+    if (today.holiday) msg = '오늘은 공휴일(' + today.holiday + ') 휴무 · ' + nextOpen(n);
+    else if (today.day === 0) msg = '오늘은 일요일 휴무 · ' + nextOpen(n);
+    else if (n.min < OPEN) msg = '영업 전 · 오늘 9:30에 문을 엽니다';
+    else if (n.min < CLOSE) { open = true; msg = '지금 영업 중 · 19:00까지'; }
+    else msg = '오늘 영업 종료 · ' + nextOpen(n);
     t.textContent = msg;
     box.className = 'status ' + (open ? 'open' : 'closed');
-    document.getElementById('row-day').className = (n.day !== 0) ? 'today' : '';
-    document.getElementById('row-sun').className = (n.day === 0) ? 'today' : '';
+    document.getElementById('row-day').className = today.off ? '' : 'today';
+    document.getElementById('row-sun').className = today.off ? 'today' : '';
   }
   update();
   setInterval(update, 30000);
+  if (window.fetch) fetch(HOLIDAY_URL)
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) { if (data && data.holidays) { holidays = data.holidays; update(); } })
+    .catch(function () {});
 })();
 
 // 움직임 효과 (동작 줄이기가 켜져 있으면 실행하지 않는다)
