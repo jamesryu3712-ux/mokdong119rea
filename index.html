@@ -279,7 +279,7 @@ if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)
   var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
   var HOLIDAY_URL = 'https://mokdong119-homepage.vercel.app/api/holidays';
   // 공휴일 정보를 못 가져올 때를 위한 날짜 고정 공휴일 (설날·추석·대체공휴일은 API로만 알 수 있다)
-  var FIXED = { '0101': '1월 1일', '0301': '삼일절', '0505': '어린이날', '0606': '현충일', '0815': '광복절', '1003': '개천절', '1009': '한글날', '1225': '기독탄신일' };
+  var FIXED = { '0101': '1월 1일', '0301': '삼일절', '0505': '어린이날', '0606': '현충일', '0815': '광복절', '1003': '개천절', '1009': '한글날', '1225': '크리스마스' };
   var holidays = {};
   function seoulNow() {
     var p = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
@@ -290,7 +290,7 @@ if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)
   function dayAt(n, i) {
     var t = new Date(Date.UTC(n.y, n.m - 1, n.d + i));
     var key = t.toISOString().slice(0, 10).replace(/-/g, '');
-    var holiday = holidays[key] || FIXED[key.slice(4)] || '';
+    var holiday = (holidays[key] || FIXED[key.slice(4)] || '').replace('기독탄신일', '크리스마스');
     return { month: t.getUTCMonth() + 1, date: t.getUTCDate(), day: t.getUTCDay(), holiday: holiday, off: t.getUTCDay() === 0 || !!holiday };
   }
   function nextOpen(n) {
