@@ -138,7 +138,7 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
 }
 
 /* 효과 설정(연습용): 내 컴퓨터에서 열었을 때만 쓴다 */
-.off-fade .art-box .art,.off-slide .hero-text>*,.off-mask .brand-name,.off-marquee .marquee-track{animation:none!important}
+.off-fade .art-box .art,.off-slide .hero-text>*,.off-mask .brand-name{animation:none!important}
 .off-typing .type i{animation:none!important;opacity:1!important}
 .off-parallax .art-box .art{scale:1!important;translate:none!important}
 .off-sticky header.top{position:static}
@@ -156,7 +156,7 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
 var FX_LOCAL = ['file:', 'claude-preview-page:'].indexOf(location.protocol) !== -1 || ['localhost', '127.0.0.1'].indexOf(location.hostname) !== -1;
 var FX_OFF = [];
 if (FX_LOCAL) {
-  try { FX_OFF = JSON.parse(localStorage.getItem('fx-off')) || []; } catch (e) {}
+  try { FX_OFF = (JSON.parse(localStorage.getItem('fx-off')) || []).filter(function (n) { return n !== 'marquee'; }); } catch (e) {}
   FX_OFF.forEach(function (n) { document.documentElement.classList.add('off-' + n); });
 }
 if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
@@ -424,7 +424,7 @@ if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)
 // 효과 설정 버튼 (연습용, 내 컴퓨터에서만)
 (function () {
   if (!FX_LOCAL) return;
-  var names = [['fade', '페이드 인'], ['slide', '슬라이드 업'], ['stagger', '스태거'], ['parallax', '패럴랙스'], ['reveal', '스크롤 리빌'], ['sticky', '스티키 메뉴'], ['lift', '호버 리프트'], ['magnetic', '마그네틱 버튼'], ['marquee', '마퀴'], ['count', '카운트업'], ['typing', '타이핑'], ['mask', '마스크 리빌'], ['wipe', '이미지 리빌'], ['shrink', '스크롤 헤더'], ['underline', '언더라인 드로우']];
+  var names = [['fade', '페이드 인'], ['slide', '슬라이드 업'], ['stagger', '스태거'], ['parallax', '패럴랙스'], ['reveal', '스크롤 리빌'], ['sticky', '스티키 메뉴'], ['lift', '호버 리프트'], ['magnetic', '마그네틱 버튼'], ['count', '카운트업'], ['typing', '타이핑'], ['mask', '마스크 리빌'], ['wipe', '이미지 리빌'], ['shrink', '스크롤 헤더'], ['underline', '언더라인 드로우']];
   var box = document.createElement('details'), list = document.createElement('div');
   box.className = 'fx';
   box.innerHTML = '<summary>효과 설정</summary>';
