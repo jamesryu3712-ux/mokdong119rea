@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>목동119공인중개사사무소 | 목동힐스테이트 정문 앞</title>
+<meta name="description" content="서울 양천구 목동힐스테이트아파트 정문 앞 공인중개사사무소. 아파트·주택·상가·건물 매매와 전세·월세 임대. 전화 상담은 언제든지.">
+<style>
+:root{
+  --ink:#0f1b2d;      /* 짙은 남색 */
+  --red:#e5302a;      /* 119 빨강 */
+  --paper:#ffffff;
+  --mist:#eaeff5;     /* 차가운 회청색 */
+  --line:#cfd8e3;
+  --mute:#4b5a70;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;word-break:keep-all;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* 상단 */
+.top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px}
+.brand i{font-style:normal;background:var(--red);color:#fff;padding:2px 10px;border-radius:4px;font-size:18px;letter-spacing:.02em}
+.top nav{display:flex;gap:28px;font-weight:600;font-size:16px}
+.top nav a{padding:12px 0}
+.top nav a:hover{color:#ff8a85}
+.top .tel{background:var(--red);color:#fff;font-weight:800;padding:12px 20px;border-radius:6px;min-height:48px;display:inline-flex;align-items:center}
+
+/* 첫 화면 */
+.hero{background:var(--ink);color:#fff;padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,60px);line-height:1.22;font-weight:900;letter-spacing:-.02em}
+.hero p.lead{margin-top:22px;font-size:19px;color:#c9d3e2;max-width:30em}
+.callbox{margin-top:34px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.callbtn{display:inline-flex;align-items:center;gap:14px;background:var(--red);color:#fff;border-radius:10px;padding:18px 30px;font-size:22px;font-weight:800;min-height:64px}
+.callbtn:hover{background:#c92621}
+.callbox small{color:#b4c0d3;font-size:15px}
+
+/* 간판형 상품판 */
+.board{display:grid;grid-template-columns:1fr 1fr;border:2px solid #fff;border-radius:6px;overflow:hidden}
+.board a{padding:30px 22px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.04);transition:background .2s}
+.board a:hover{background:rgba(255,255,255,.14)}
+.board b{font-size:34px;font-weight:900;line-height:1.1}
+.board span{font-size:15px;color:#b4c0d3}
+.board a:first-child b{color:#fff}
+.board-cap{margin-top:12px;font-size:15px;color:#b4c0d3}
+
+/* 공통 섹션 */
+section{padding:80px 0}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.3;font-weight:900;letter-spacing:-.015em;margin-bottom:12px}
+.sub{color:var(--mute);font-size:18px;max-width:34em;margin-bottom:40px}
+
+/* 대표 상품 목록 */
+.list{border-top:3px solid var(--ink)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row h3{font-size:28px;font-weight:900}
+.row p{font-size:18px;color:var(--mute)}
+
+/* 거래 종류 */
+.kinds{background:var(--mist)}
+.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink);background:#fff}
+.kgrid div{padding:32px 28px;border-right:2px solid var(--ink)}
+.kgrid div:last-child{border-right:0}
+.kgrid h3{font-size:26px;font-weight:900;margin-bottom:8px}
+.kgrid p{font-size:17px;color:var(--mute)}
+
+/* 오시는 길 + 상담 */
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.where{border-left:6px solid var(--red);padding-left:24px}
+.where .big{font-size:clamp(26px,3.4vw,36px);font-weight:900;line-height:1.35}
+.where p{margin-top:14px;font-size:18px;color:var(--mute)}
+dl{border-top:3px solid var(--ink)}
+dl div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-size:18px}
+dt{font-weight:800}
+dd .todo{background:#fff3b0;padding:1px 8px;border-radius:4px;font-weight:700}
+
+/* 하단 전화 띠 */
+.band{background:var(--red);color:#fff;padding:56px 0}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.band h2{margin:0;font-size:clamp(26px,3.6vw,38px)}
+.band a{background:#fff;color:var(--red);font-weight:900;font-size:22px;border-radius:10px;padding:18px 30px;min-height:64px;display:inline-flex;align-items:center}
+.band a:hover{background:var(--ink);color:#fff}
+
+footer{background:var(--ink);color:#b4c0d3;padding:32px 0 96px;font-size:15px}
+
+/* 휴대폰 하단 고정 전화 바 */
+.dock{display:none}
+
+@media (max-width:860px){
+  .top nav{display:none}
+  .hero .wrap,.visit .wrap{grid-template-columns:1fr;gap:36px}
+  .hero{padding:40px 0 56px}
+  section{padding:56px 0}
+  .row{grid-template-columns:1fr;gap:6px;padding:22px 0}
+  .kgrid{grid-template-columns:1fr}
+  .kgrid div{border-right:0;border-bottom:2px solid var(--ink)}
+  .kgrid div:last-child{border-bottom:0}
+  .callbtn{width:100%;justify-content:center}
+  .band a{width:100%;justify-content:center}
+  .board b{font-size:30px}
+  .top .tel{display:none}
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--red);color:#fff;justify-content:center;align-items:center;min-height:64px;font-size:20px;font-weight:900;box-shadow:0 -2px 12px rgba(0,0,0,.25)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><i>119</i><span>목동119공인중개사사무소</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#items">대표 상품</a>
+      <a href="#kinds">거래 종류</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+    <a class="tel" href="tel:">전화 상담</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>목동힐스테이트<br>정문 바로 앞<br>부동산입니다</h1>
+        <p class="lead">아파트, 주택, 상가, 건물까지 매매와 임대를 한곳에서 상담합니다. 부동산에 관심 있는 분이면 누구나 편하게 문의하세요.</p>
+        <div class="callbox">
+          <a class="callbtn" href="tel:">전화 상담하기 <span class="ph" style="font-weight:700;font-size:18px">[전화번호]</span></a>
+          <small>전화 상담은 항시 가능합니다.</small>
+        </div>
+      </div>
+      <div>
+        <div class="board" role="list" aria-label="대표 상품">
+          <a href="#items" role="listitem"><b>아파트</b><span>매매 · 전세 · 월세</span></a>
+          <a href="#items" role="listitem"><b>주택</b><span>매매 · 전세 · 월세</span></a>
+          <a href="#items" role="listitem"><b>상가</b><span>매매 · 임대</span></a>
+          <a href="#items" role="listitem"><b>건물</b><span>매매 · 임대</span></a>
+        </div>
+        <p class="board-cap">눌러서 상품 설명으로 이동</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="items">
+    <div class="wrap">
+      <h2>이런 부동산을 다룹니다</h2>
+      <p class="sub">사고팔 때도, 빌리고 빌려줄 때도 한 번에 상담해 드립니다.</p>
+      <div class="list">
+        <div class="row"><h3>아파트</h3><p>목동힐스테이트를 비롯한 주변 단지의 매매, 전세, 월세를 안내합니다.</p></div>
+        <div class="row"><h3>주택</h3><p>단독·다가구·빌라 등 주택 매매와 임대를 상담합니다.</p></div>
+        <div class="row"><h3>상가</h3><p>가게 자리를 찾는 분과 상가를 내놓으려는 분 모두 문의하실 수 있습니다.</p></div>
+        <div class="row"><h3>건물</h3><p>건물 매매와 임대 문의를 받습니다. 전화로 먼저 말씀해 주세요.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kinds" class="kinds">
+    <div class="wrap">
+      <h2>매매와 임대, 모두 상담합니다</h2>
+      <p class="sub">어떤 거래인지 정해지지 않았어도 괜찮습니다. 상황을 말씀해 주시면 함께 정리합니다.</p>
+      <div class="kgrid">
+        <div><h3>매매</h3><p>집이나 건물을 사고팔 때 필요한 상담과 중개를 합니다.</p></div>
+        <div><h3>전세</h3><p>보증금을 맡기고 사는 임대 거래를 안내합니다.</p></div>
+        <div><h3>월세</h3><p>월 임대료를 내는 임대 거래를 안내합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="wrap">
+      <div class="where">
+        <p class="big">서울시 양천구<br>목동힐스테이트아파트<br>정문 앞</p>
+        <p>정문을 바라보고 서면 바로 앞에 있습니다. 지나시는 길에 편하게 들러 주세요.</p>
+      </div>
+      <dl>
+        <div><dt>전화 상담</dt><dd>항시 가능 <span class="todo">[전화번호]</span></dd></div>
+        <div><dt>주소</dt><dd>서울시 양천구 목동힐스테이트아파트 정문 앞 <span class="todo">[상세 주소]</span></dd></div>
+        <div><dt>취급</dt><dd>아파트, 주택, 상가, 건물</dd></div>
+        <div><dt>거래</dt><dd>매매, 전세, 월세 등 임대</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>궁금한 것은 전화로 물어보세요</h2>
+      <a href="tel:">전화 상담하기</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    목동119공인중개사사무소 · 서울시 양천구 목동힐스테이트아파트 정문 앞<br>
+    대표 [성함] · 중개사무소 등록번호 [등록번호] · 사업자등록번호 [사업자번호]
+  </div>
+</footer>
+
+<a class="dock" href="tel:">전화 상담하기</a>
+
+</body>
+</html>

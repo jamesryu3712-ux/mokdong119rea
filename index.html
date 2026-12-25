@@ -7,273 +7,229 @@
 <meta name="description" content="서울 양천구 신정동 목동힐스테이트아파트 정문 앞 공인중개사사무소. 아파트, 주택, 상가, 건물 매매, 전세, 월세 등.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <style>
-:root{
-  --paper:#39FF14;
-  --ink:#FF0000;
-  --green:#1F5E4B;
-  --gold:#C8892B;
-  /* 주된 색을 옅게 푼 색: 그림의 뒤쪽 벽과 구분선에만 쓴다 */
-  --green-mid:#5C8C7C;
-  --green-pale:#D5E4DD;
-  --bar:86px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  font-size:17px;line-height:1.75;color:var(--ink);background:var(--paper);
-  word-break:keep-all;overflow-wrap:break-word;
-  padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom));
-}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-svg{display:block;width:100%;height:auto}
-.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
-h1,h2{font-weight:900;letter-spacing:-.035em}
-h2{font-size:28px;line-height:1.35}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans KR',sans-serif;font-size:16px;line-height:1.6;color:#1F2A24;background:#fff;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+h2{font-size:22px;font-weight:800;letter-spacing:-.3px}
+.wrap{max-width:390px;margin:0 auto}
+.btn{min-height:52px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:17px;border-radius:12px;padding:0 16px}
+.btn svg{flex:none}
+.btn-call{background:#FFC547;color:#1F2A24}
+.btn-line{border:1.5px solid #fff;color:#fff}
+.btn-dark{background:#0A5DB5;color:#fff}
+.btn-out{border:1.5px solid #0A5DB5;color:#0A5DB5}
+:focus-visible{outline:3px solid #FFC547;outline-offset:2px}
 
-/* 메뉴와 연락 버튼: 휴대폰에서는 연락 버튼만 화면 아래에 고정 */
+header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #DCE7F3}
+.top-in{max-width:390px;margin:0 auto;min-height:56px;padding:6px 4px 6px 14px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;color:#0A5DB5;letter-spacing:-.3px}
+.icon-call{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
 .menu{display:none}
-.contact{
-  position:fixed;left:0;right:0;bottom:0;z-index:10;
-  display:grid;grid-template-columns:3fr 2fr;gap:10px;
-  padding:14px 20px calc(14px + env(safe-area-inset-bottom));
-  background:var(--paper);border-top:1px solid var(--green-pale);
-}
-.btn{
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  min-height:56px;padding:0 16px;border-radius:6px;
-  font-size:18px;font-weight:700;text-decoration:none;white-space:nowrap;
-}
-.btn-call{background:var(--green);color:var(--paper)}
-.btn-call:hover{background:#174A3B}
-.btn-map{border:2px solid var(--green);color:var(--green)}
-.btn-map:hover{background:var(--green-pale)}
-.btn .num{display:none}
+.yt{margin-left:auto;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 8px;border:1px solid #CFE0F4;border-radius:999px;font-size:13px;font-weight:700;color:#0B2E59;white-space:nowrap}
 
-/* 첫 화면: 네 가지 건물이 초록 땅 위에 서 있다 */
-.intro{padding-top:36px}
-h1{font-size:clamp(34px,11vw,44px);line-height:1.2}
-h1 span{display:block}
-.intro p{margin-top:16px}
-.street{margin-top:28px}
-.ground{background:var(--green);color:var(--paper)}
-.kinds{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;padding:14px 0 4px}
-.kinds li{text-align:center;font-size:22px;font-weight:900;letter-spacing:-.03em}
-.deals{padding-bottom:18px;text-align:center}
+.hero{background:#0A5DB5;color:#fff}
+.hero-in{padding:0 20px 20px;display:flex;flex-direction:column;gap:16px}
+.hero h1{font-size:28px;line-height:1.3;font-weight:800;letter-spacing:-.5px}
+.hero .sub{color:#E6F0FB}
+.hero-text{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:10px}
+.row .btn:first-child{flex:1.4}.row .btn:last-child{flex:1}
+.status{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-weight:500;font-size:16px;min-height:44px}
+.dot{width:10px;height:10px;border-radius:50%;background:#9AA7A0;flex:none}
+.status.open .dot{background:#7BE0A8}
+.status.closed .dot{background:#FFC547}
+.hero .art{order:-1;display:block;width:calc(100% + 40px);margin:0 -20px;height:auto}
 
-/* 본문 */
-.pair{padding-top:72px;padding-bottom:72px;display:grid;gap:72px}
-.art{width:132px;margin-bottom:20px}
-.pair p{margin-top:14px;max-width:32em}
-dl{margin-top:18px}
-dl div{display:grid;grid-template-columns:6em 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--green-pale)}
-dl div:last-child{border-bottom:1px solid var(--green-pale)}
-dt{color:var(--green);font-weight:700}
-.pick{margin-top:24px}
-.btn-pick{width:100%;max-width:260px;border:0;cursor:pointer;font-family:inherit;background:var(--gold);color:var(--ink)}
-.btn-pick:hover{background:#B67A22}
-.pick-out{margin-top:16px;padding:14px 16px;border-left:6px solid var(--gold);background:var(--green-pale);max-width:none}
-.pick-out strong{display:block;font-size:22px;font-weight:900;letter-spacing:-.03em}
-.visit{border-top:6px solid var(--green)}
-.visit .wrap{padding-top:56px;padding-bottom:56px}
-.place{margin-top:14px;font-size:20px;font-weight:700;line-height:1.6}
-.tel{display:inline-flex;align-items:center;min-height:44px;margin:-8px 0;font-weight:700}
-footer{background:var(--green);color:var(--paper)}
-footer .wrap{padding-top:24px;padding-bottom:24px}
+.sec{padding:24px 20px 8px;display:flex;flex-direction:column;gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{min-height:88px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#EEF5FD;border:1px solid #CFE0F4;border-radius:14px;font-size:17px;font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.photo{display:block;width:100%;height:auto;object-fit:cover;object-position:bottom;border-radius:16px}
+.muted{color:#3E4C44}
+.story{margin-top:20px;padding:28px 20px;background:#EEF5FD;display:flex;flex-direction:column;gap:16px}
+.card{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #CFE0F4;border-radius:16px;padding:16px}
+.card b{display:block;font-size:18px}
+.hours div{gap:12px;display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #DCE7F3}
+.hours b{font-size:18px;color:#0A5DB5}
+.hours .off{color:#8A4B00}
+.hours .today{background:#EEF5FD;margin:0 -12px;padding:14px 12px;border-radius:10px}
+.map{display:block;width:100%;height:auto;border-radius:16px}
+footer{background:#0B2E59;color:#DCE7F3;padding:28px 20px 32px;display:flex;flex-direction:column;gap:6px}
+footer b{font-size:18px;color:#fff}
+footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:center}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid #CFE0F4;box-shadow:0 -4px 14px rgba(31,42,36,.08);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar .row{max-width:390px;margin:0 auto}
 
 @media (min-width:1000px){
-  :root{--bar:0px}
-  html{scroll-padding-top:88px}
-  body{font-size:18px}
-  .wrap{padding:0 40px}
-  h2{font-size:34px}
-
-  .top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--green-pale)}
-  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
-  .menu{display:flex;gap:8px;margin-left:-14px}
-  .menu a{display:flex;align-items:center;min-height:44px;padding:0 14px;font-weight:700;text-decoration:none}
-  .menu a:hover{color:var(--green);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
-  .contact{position:static;display:flex;padding:0;border:0}
-  .btn{min-height:48px;padding:0 20px;font-size:17px}
-  .btn .num{display:inline}
-
-  .intro,.ground .wrap{display:grid;grid-template-columns:5fr 6fr;column-gap:48px}
-  .intro{padding-top:56px;align-items:end}
-  .words{padding-bottom:56px}
-  h1{font-size:60px}
-  .intro p{margin-top:22px;max-width:25em}
-  .street{margin-top:0}
-  .ground .wrap{align-items:center}
-  .kinds{order:2;padding:20px 0}
-  .kinds li{font-size:30px}
-  .deals{padding:0;text-align:left;font-size:20px}
-
-  .pair{grid-template-columns:5fr 6fr;column-gap:48px;padding-top:104px;padding-bottom:104px}
-  .art{width:160px}
-  .visit .wrap{display:grid;grid-template-columns:5fr 6fr;column-gap:48px;padding-top:80px;padding-bottom:88px}
-  .place{font-size:22px}
-  .visit dl{margin-top:6px}
+  body{padding-bottom:0}
+  .bar{display:none}
+  .icon-call{display:none}
+  .top-in{max-width:1120px;padding:8px 32px}
+  .yt{margin-right:10px}
+  .menu{display:flex;gap:10px;align-items:center}
+  .menu a.t{padding:0 12px;min-height:44px;display:flex;align-items:center;font-weight:500}
+  .menu .btn{min-height:44px;font-size:16px}
+  .wrap{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;padding:0 32px;align-items:start}
+  .hero-in,.wrap{}
+  .hero-band{background:#0A5DB5}
+  .hero-band .hero-in{max-width:1120px;margin:0 auto;padding:40px 32px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;color:#fff}
+  .hero h1{font-size:40px}
+  .hero-text{gap:20px;padding-bottom:40px}
+  .hero-text .row{max-width:420px}
+  .hero .art{order:0;width:100%;margin:0 0 40px;height:auto;border-radius:16px}
+  .sec,.story{padding-left:0;padding-right:0}
+  .story{background:none;margin-top:0;padding-top:24px}
+  footer{padding:28px max(32px,calc((100vw - 1056px)/2))}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-*{color:#FF0000 !important}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <div class="wrap">
-    <nav class="menu" aria-label="메뉴">
-      <a href="#deal">거래 안내</a>
-      <a href="#story">우리 이야기</a>
-      <a href="#visit">오시는 길</a>
-    </nav>
-    <div class="contact">
-      <a class="btn btn-call" href="tel:02-2649-8989">전화 걸기 <span class="num">02-2649-8989</span></a>
-      <a class="btn btn-map" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%96%91%EC%B2%9C%EA%B5%AC%20%EC%A4%91%EC%95%99%EB%A1%9C36%EA%B8%B810" target="_blank" rel="noopener">길찾기</a>
+  <div class="top-in">
+    <div class="brand">
+      <img src="images/logo.jpg" alt="목동119 로고" width="44" height="44" style="border-radius:10px">
+      <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:19px;color:#0B2E59">목동119부동산</span><span style="font-size:11px;font-weight:500;color:#3E4C44;white-space:nowrap">목동119공인중개사사무소</span></span>
     </div>
+    <a class="yt" href="https://www.youtube.com/@md119rea" target="_blank" rel="noopener" aria-label="목동119부동산 유튜브 채널"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="4" fill="#E62117"/><path d="M9 4.5 15 8l-6 3.5z" fill="#fff"/></svg>목동119부동산</a>
+    <nav class="menu" aria-label="주요 메뉴">
+      <a class="t" href="#products">매물</a>
+      <a class="t" href="#hours">영업시간</a>
+      <a class="btn btn-out" href="https://map.naver.com/p/entry/place/1213123436" target="_blank" rel="noopener">길찾기</a>
+      <a class="btn btn-dark" href="tel:0226498989">전화 걸기 02-2649-8989</a>
+    </nav>
+    <a class="icon-call" href="tel:0226498989" aria-label="전화 걸기">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A5DB5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+    </a>
   </div>
 </header>
 
 <main>
-  <section>
-    <div class="wrap intro">
-      <div class="words">
-        <h1><span>목동119</span> <span>공인중개사사무소</span></h1>
-        <p>목동힐스테이트아파트 정문 앞에 있습니다. 아파트와 주변 주택, 상가, 건물을 중개합니다.</p>
-      </div>
-      <div class="street">
-        <svg viewBox="0 0 400 200" role="img" aria-label="아파트 단지, 주택, 상가, 건물이 나란히 서 있는 그림">
-          <defs>
-            <pattern id="win" width="12" height="16" patternUnits="userSpaceOnUse">
-              <rect x="3" y="4" width="6" height="8" fill="#fff"/>
-            </pattern>
-          </defs>
-          <!-- 아파트 단지 -->
-          <rect x="58" y="44" width="36" height="156" fill="#5C8C7C"/>
-          <rect x="64" y="34" width="14" height="10" fill="#5C8C7C"/>
-          <g transform="translate(58 50)"><rect width="36" height="128" fill="url(#win)"/></g>
-          <rect x="6" y="16" width="48" height="184" fill="#1F5E4B"/>
-          <rect x="14" y="6" width="18" height="10" fill="#1F5E4B"/>
-          <g transform="translate(6 22)"><rect width="48" height="144" fill="url(#win)"/></g>
-          <g fill="#C8892B">
-            <rect x="21" y="42" width="6" height="8"/><rect x="45" y="74" width="6" height="8"/>
-            <rect x="9" y="106" width="6" height="8"/><rect x="33" y="138" width="6" height="8"/>
-            <rect x="73" y="86" width="6" height="8"/><rect x="85" y="134" width="6" height="8"/>
-          </g>
-          <path d="M22 200v-18h16v18z" fill="#fff"/>
-          <path d="M70 200v-14h12v14z" fill="#fff"/>
-          <!-- 주택 -->
-          <rect x="168" y="112" width="10" height="24" fill="#1F2A24"/>
-          <rect x="118" y="146" width="64" height="54" fill="#D5E4DD"/>
-          <path d="M108 148 150 108 192 148z" fill="#1F5E4B"/>
-          <rect x="126" y="166" width="14" height="34" fill="#C8892B"/>
-          <rect x="152" y="160" width="20" height="18" fill="#fff" stroke="#1F5E4B" stroke-width="3"/>
-          <path d="M162 160v18M152 169h20" stroke="#1F5E4B" stroke-width="2"/>
-          <!-- 상가 -->
-          <rect x="208" y="104" width="84" height="96" fill="#5C8C7C"/>
-          <g fill="#fff"><rect x="216" y="112" width="18" height="18"/><rect x="241" y="112" width="18" height="18"/><rect x="266" y="112" width="18" height="18"/></g>
-          <rect x="214" y="156" width="46" height="36" fill="#fff"/>
-          <rect x="266" y="156" width="20" height="44" fill="#1F2A24"/>
-          <path d="M206 138h88l4 20h-96z" fill="#C8892B"/>
-          <path d="M218.600 138h12.600l-1.500 20h-13.700zM243.700 138h12.600l.7 20h-13.700zM268.900 138h12.500l3 20h-13.700z" fill="#fff"/>
-          <path d="M206 138h88l4 20h-96z" fill="none" stroke="#C8892B" stroke-width="2"/>
-          <!-- 건물 -->
-          <rect x="314" y="64" width="74" height="136" fill="#1F2A24"/>
-          <rect x="350" y="46" width="3" height="18" fill="#1F2A24"/>
-          <g fill="#D5E4DD"><rect x="322" y="74" width="58" height="11"/><rect x="322" y="94" width="58" height="11"/><rect x="322" y="114" width="58" height="11"/><rect x="322" y="134" width="58" height="11"/><rect x="322" y="154" width="58" height="11"/></g>
-          <g fill="#C8892B"><rect x="322" y="94" width="20" height="11"/><rect x="360" y="134" width="20" height="11"/></g>
-          <rect x="340" y="176" width="22" height="24" fill="#fff"/>
-          <path d="M351 176v24" stroke="#1F2A24" stroke-width="2"/>
-        </svg>
+<div class="hero hero-band">
+  <div class="hero-in">
+    <div class="hero-text">
+      <h1>목동힐스테이트 정문 앞,<br>책임중개 · 친절상담</h1>
+      <p class="sub">서울 양천구 신정동 · 공인중개사 대표 유재경</p>
+      <p class="sub" style="font-size:14px;margin-top:-8px">오시는 길 : 목동힐스테이트 아파트 정문 앞 (2호선 신정네거리역 4번출구)</p>
+      <p id="status" class="status" role="status" aria-live="polite"><span class="dot"></span><span id="status-text">영업시간 평일·토요일 9:30~19:00</span></p>
+      <div class="row">
+        <a class="btn btn-call" href="tel:0226498989">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F2A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          02-2649-8989
+        </a>
+        <a class="btn" style="background:#fff;color:#0B2E59" href="https://pf.kakao.com/_QxesDK" target="_blank" rel="noopener">카카오톡 상담</a>
       </div>
     </div>
-    <div class="ground">
-      <div class="wrap">
-        <ul class="kinds"><li>아파트</li><li>주택</li><li>상가</li><li>건물</li></ul>
-        <p class="deals">매매, 전세, 월세 등</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap pair">
-    <section id="deal">
-      <div class="art">
-        <svg viewBox="0 0 160 110" role="img" aria-label="열쇠 그림">
-          <g fill="none" stroke="#C8892B">
-            <circle cx="40" cy="55" r="27" stroke-width="14"/>
-            <path d="M72 55h80M118 55v26M142 55v20" stroke-width="14"/>
-          </g>
-        </svg>
-      </div>
-      <h2>거래 안내</h2>
-      <dl>
-        <div><dt>매물</dt><dd>아파트, 주택, 상가, 건물</dd></div>
-        <div><dt>거래</dt><dd>매매, 전세, 월세 등</dd></div>
-        <div><dt>중개보수</dt><dd>법정 요율</dd></div>
-      </dl>
-      <div class="pick">
-        <button type="button" class="btn btn-pick" id="pick-btn">오늘의 추천</button>
-        <p class="pick-out" id="pick-out" aria-live="polite" hidden></p>
-      </div>
-    </section>
-
-    <section id="story">
-      <div class="art">
-        <svg viewBox="0 0 160 110" role="img" aria-label="지구본과 말풍선 그림">
-          <circle cx="50" cy="60" r="44" fill="#D5E4DD"/>
-          <g fill="none" stroke="#1F5E4B" stroke-width="5">
-            <circle cx="50" cy="60" r="44"/><ellipse cx="50" cy="60" rx="19" ry="44"/>
-            <path d="M6 60h88M13 38h74M13 82h74"/>
-          </g>
-          <path d="M78 6h72a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6h-46l-16 16V54H78a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#1F2A24" stroke="#fff" stroke-width="5"/>
-          <path d="M88 23h52M88 37h34" stroke="#fff" stroke-width="5"/>
-        </svg>
-      </div>
-      <h2>영어로도 거래할 수 있습니다</h2>
-      <p>2020년부터 부동산 중개업을 해 왔습니다. 영어(Global) 부동산 거래도 가능합니다.</p>
-      <p lang="en">We also handle real estate transactions in English.</p>
-      <p>대표 유재경</p>
-    </section>
+    <img class="art" src="images/hero.jpg" alt="목동119부동산 간판과 입구">
   </div>
+</div>
 
-  <section class="visit" id="visit">
-    <div class="wrap">
-      <div>
-        <h2>오시는 길</h2>
-        <p class="place">목동힐스테이트아파트 정문 앞</p>
-        <p>서울특별시 양천구 중앙로36길10 1층</p>
-      </div>
-      <dl>
-        <div><dt>평일, 토요일</dt><dd>9:30~19:00</dd></div>
-        <div><dt>일요일</dt><dd>휴무</dd></div>
-        <div><dt>전화</dt><dd><a class="tel" href="tel:02-2649-8989">02-2649-8989</a></dd></div>
-      </dl>
-    </div>
-  </section>
+<div class="wrap" style="max-width:none;display:block;padding:0">
+<div class="wrap" id="cols">
+
+<div>
+<section class="sec" id="products" style="padding-top:16px">
+  <h2 class="sr">찾으시는 매물</h2>
+  <div class="grid4">
+    <a class="tile" href="tel:0226498989"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#0A5DB5" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="24"/><rect x="19" y="12" width="8" height="16"/><path d="M9 9h2M13 9h2M9 14h2M13 14h2M9 19h2M13 19h2M22 17h2M22 22h2" stroke-linecap="round"/></svg>아파트</a>
+    <a class="tile" href="tel:0226498989"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#0A5DB5" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 15 16 5l12 10"/><path d="M7 13v15h18V13"/><rect x="13" y="19" width="6" height="9" fill="#FFC547" stroke="#FFC547"/></svg>주택</a>
+    <a class="tile" href="tel:0226498989"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#0A5DB5" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 7 5h18l3 6z"/><path d="M4 11c0 3 4 3 4 0 0 3 4 3 4 0 0 3 4 3 4 0 0 3 4 3 4 0 0 3 4 3 4 0"/><path d="M6 15v13h20V15"/><rect x="12" y="20" width="8" height="8" fill="#FFC547" stroke="#FFC547"/></svg>상가</a>
+    <a class="tile" href="tel:0226498989"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#0A5DB5" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="16" height="25"/><path d="M12 8h3M17 8h3M12 13h3M17 13h3M12 18h3M17 18h3" stroke-linecap="round"/><rect x="14" y="22" width="4" height="6" fill="#FFC547" stroke="#FFC547"/><path d="M4 28h24" stroke-linecap="round"/></svg>건물</a>
+  </div>
+</section>
+
+<section class="sec hours">
+  <h2>이런 거래를 도와드립니다</h2>
+  <div><span class="muted">매물</span><b>아파트 · 주택 · 상가 · 사무실</b></div>
+  <div style="margin-top:-14px"><span class="muted">거래</span><b>매매 · 전세 · 월세 · 분양</b></div>
+  <div style="margin-top:-14px"><span class="muted">중개보수</span><b>법정 요율</b></div>
+</section>
+
+<section class="sec">
+  <h2>편하게 앉아서 상담하세요</h2>
+  <img class="photo" src="images/inside.jpg" alt="지도와 평면도가 걸린 상담 공간">
+</section>
+</div>
+
+<div>
+<section class="story">
+  <h2>서울특별시<br>글로벌부동산 중개사무소</h2>
+  <p style="word-break:keep-all">2020년부터 부동산 중개업을 해 왔습니다.<br>목동힐스테이트, 목동 10단지 아파트 및<br>주변 주택, 상가, 건물 등을 찾는 분들께<br>항상 정성껏 최선을 다하고 있습니다.</p>
+  <div class="card">
+    <img src="images/global.jpg" alt="Mokdong 119 Real Estate Agency 로고" width="128" height="128" style="border-radius:16px;flex:none">
+    <div><b style="color:#0A5DB5"><span lang="en">English (Global)<br>Real Estate<br>Consulting &amp; Deals<br>Always Available</span></b></div>
+  </div>
+</section>
+
+<section class="sec hours" id="hours">
+  <h2>영업시간</h2>
+  <div id="row-day"><span class="muted">평일 · 토요일</span><b>9:30 ~ 19:00</b></div>
+  <div id="row-sun"><span class="muted">일요일 및 공휴일</span><b class="off">휴무</b></div>
+</section>
+
+<section class="sec" id="directions" style="padding-bottom:28px">
+  <h2>오시는 길</h2>
+  <img class="photo" src="images/store.jpg" alt="중앙로36길 10, 1층 사무소 전경" style="object-position:center">
+  <div><b style="font-size:18px">목동힐스테이트 아파트 정문 앞 (2호선 신정네거리역 4번출구)</b><p class="muted">서울특별시 양천구 중앙로36길10 1층</p></div>
+  <a class="btn btn-dark" href="https://map.naver.com/p/entry/place/1213123436" target="_blank" rel="noopener">네이버 지도로 길찾기</a>
+</section>
+</div>
+
+</div>
+</div>
 </main>
 
-<footer><div class="wrap">목동119공인중개사사무소</div></footer>
+<footer>
+  <b>목동119공인중개사사무소</b>
+  <span>공인중개사 대표 유재경</span>
+  <span>서울특별시 양천구 중앙로36길10 1층</span>
+  <span>등록번호 : 11470-2020-00015</span>
+  <a href="tel:0226498989">전화 02-2649-8989</a>
+  <a href="https://pf.kakao.com/_QxesDK" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+</footer>
+
+<nav class="bar" aria-label="빠른 연결">
+  <div class="row">
+    <a class="btn btn-dark" href="tel:0226498989">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+      전화 걸기
+    </a>
+    <a class="btn btn-out" href="https://map.naver.com/p/entry/place/1213123436" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A5DB5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      길찾기
+    </a>
+  </div>
+</nav>
 
 <script>
-(function(){
-  /* 가게정보.md의 대표 상품과 가격. 가격은 "중개보수는 법정 요율"만 적혀 있다 */
-  var items=['아파트','주택','상가','건물'];
-  var price='중개보수는 법정 요율';
-  var last=-1;
-  var btn=document.getElementById('pick-btn');
-  var out=document.getElementById('pick-out');
-  btn.addEventListener('click',function(){
-    var i;
-    do{i=Math.floor(Math.random()*items.length)}while(i===last);
-    last=i;
-    out.innerHTML='<strong></strong><span></span>';
-    out.firstChild.textContent=items[i];
-    out.lastChild.textContent=price;
-    out.hidden=false;
-  });
+// 영업시간: 평일·토요일 9:30~19:00, 일요일 휴무 (한국 시간 기준)
+(function () {
+  var OPEN = 9 * 60 + 30, CLOSE = 19 * 60;
+  var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  function seoulNow() {
+    var p = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+    var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+    var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(o.weekday);
+    return { day: wd, min: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
+  }
+  function update() {
+    var n = seoulNow(), box = document.getElementById('status'), t = document.getElementById('status-text'), msg, open = false;
+    if (n.day !== 0 && n.min >= OPEN && n.min < CLOSE) { open = true; msg = '지금 영업 중 · 19:00까지'; }
+    else if (n.day !== 0 && n.min < OPEN) msg = '영업 전 · 오늘 9:30에 문을 엽니다';
+    else if (n.day === 6) msg = '오늘 영업 종료 · 월요일 9:30에 문을 엽니다';
+    else if (n.day === 0) msg = '오늘은 일요일 휴무 · 월요일 9:30에 문을 엽니다';
+    else msg = '오늘 영업 종료 · 내일 9:30에 문을 엽니다';
+    t.textContent = msg;
+    box.className = 'status ' + (open ? 'open' : 'closed');
+    document.getElementById('row-day').className = (n.day !== 0) ? 'today' : '';
+    document.getElementById('row-sun').className = (n.day === 0) ? 'today' : '';
+  }
+  update();
+  setInterval(update, 30000);
 })();
 </script>
 </body>
