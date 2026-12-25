@@ -116,6 +116,15 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
 @media (hover:hover){
   .anim .tile:hover,.anim .card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(11,46,89,.14)}
 }
+/* 이미지 리빌, 스크롤 헤더, 언더라인 드로우 */
+.anim .wipe{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1) .25s}
+.anim .wipe.in{clip-path:inset(0 0)}
+.anim header.top,.anim .top-in,.anim .brand img{transition:box-shadow .3s ease,min-height .3s ease,padding .3s ease,width .3s ease,height .3s ease}
+.anim header.top.scrolled{box-shadow:0 6px 18px rgba(11,46,89,.12)}
+.anim header.top.scrolled .top-in{min-height:48px;padding-top:2px;padding-bottom:2px}
+.anim header.top.scrolled .brand img{width:36px;height:36px}
+.anim .line::after{content:'';display:block;width:44px;height:3px;margin-top:8px;border-radius:2px;background:#FFC547;transform:scaleX(0);transform-origin:left;transition:transform .8s ease .35s}
+.anim .line.drawn::after{transform:scaleX(1)}
 @keyframes fade-in{from{opacity:0}to{opacity:1}}
 @keyframes slide-up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 @keyframes curtain{from{clip-path:inset(0 50%)}to{clip-path:inset(0 0)}}
@@ -338,6 +347,41 @@ if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)
   if (on('stagger')) document.querySelectorAll('.tile').forEach(function (el, i) { el.style.transitionDelay = (i * 0.12) + 's'; el.classList.add('reveal'); io.observe(el); });
   if (on('reveal')) document.querySelectorAll('.sec:not(#products), .story').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
 
+  // 이미지 리빌: 가려진 사진은 감지가 안 되므로 사진이 든 섹션을 지켜본다
+  if (on('wipe')) {
+    var wipeIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        wipeIo.unobserve(e.target);
+        e.target.querySelector('.photo').classList.add('in');
+      });
+    }, { rootMargin: '0px 0px -20% 0px' });
+    document.querySelectorAll('.sec .photo').forEach(function (p) { p.classList.add('wipe'); wipeIo.observe(p.parentElement); });
+  }
+
+  // 언더라인 드로우: 섹션 제목 아래 선
+  if (on('underline')) {
+    var lineIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        lineIo.unobserve(e.target);
+        e.target.classList.add('drawn');
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.sec h2:not(.sr), .story h2').forEach(function (h) { h.classList.add('line'); lineIo.observe(h); });
+  }
+
+  // 스크롤 헤더: 경계에서 깜빡이지 않게 켜는 위치와 끄는 위치를 다르게 둔다
+  if (on('shrink')) {
+    var header = document.querySelector('header.top');
+    var shrink = function () {
+      if (window.scrollY > 60) header.classList.add('scrolled');
+      else if (window.scrollY < 10) header.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', shrink, { passive: true });
+    shrink();
+  }
+
   // 카운트업: 0에서 목표 숫자까지
   var num = document.querySelector('[data-count]'), goal = Number(num.dataset.count);
   if (on('count')) num.textContent = '0';
@@ -380,7 +424,7 @@ if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)
 // 효과 설정 버튼 (연습용, 내 컴퓨터에서만)
 (function () {
   if (!FX_LOCAL) return;
-  var names = [['fade', '페이드 인'], ['slide', '슬라이드 업'], ['stagger', '스태거'], ['parallax', '패럴랙스'], ['reveal', '스크롤 리빌'], ['sticky', '스티키 메뉴'], ['lift', '호버 리프트'], ['magnetic', '마그네틱 버튼'], ['marquee', '마퀴'], ['count', '카운트업'], ['typing', '타이핑'], ['mask', '마스크 리빌']];
+  var names = [['fade', '페이드 인'], ['slide', '슬라이드 업'], ['stagger', '스태거'], ['parallax', '패럴랙스'], ['reveal', '스크롤 리빌'], ['sticky', '스티키 메뉴'], ['lift', '호버 리프트'], ['magnetic', '마그네틱 버튼'], ['marquee', '마퀴'], ['count', '카운트업'], ['typing', '타이핑'], ['mask', '마스크 리빌'], ['wipe', '이미지 리빌'], ['shrink', '스크롤 헤더'], ['underline', '언더라인 드로우']];
   var box = document.createElement('details'), list = document.createElement('div');
   box.className = 'fx';
   box.innerHTML = '<summary>효과 설정</summary>';
