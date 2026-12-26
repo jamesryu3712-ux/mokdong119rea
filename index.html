@@ -25,9 +25,8 @@ h2{font-size:22px;font-weight:800;letter-spacing:-.3px}
 :focus-visible{outline:3px solid #FFC547;outline-offset:2px}
 
 header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #DCE7F3}
-.top-in{max-width:390px;margin:0 auto;min-height:56px;padding:6px 4px 6px 14px;display:flex;align-items:center;justify-content:space-between}
+.top-in{max-width:390px;margin:0 auto;min-height:56px;padding:6px 14px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;color:#0A5DB5;letter-spacing:-.3px}
-.icon-call{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
 .menu{display:none}
 .yt{margin-left:auto;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 8px;border:1px solid #CFE0F4;border-radius:999px;font-size:13px;font-weight:700;color:#0B2E59;white-space:nowrap}
 
@@ -69,7 +68,6 @@ footer a{color:#FFC547;font-weight:700;min-height:44px;display:flex;align-items:
 @media (min-width:1000px){
   body{padding-bottom:0}
   .bar{display:none}
-  .icon-call{display:none}
   .top-in{max-width:1120px;padding:8px 32px}
   .yt{margin-right:10px}
   .menu{display:flex;gap:10px;align-items:center}
@@ -170,9 +168,6 @@ if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)
       <a class="btn btn-out" href="https://map.naver.com/p/entry/place/1213123436" target="_blank" rel="noopener">길찾기</a>
       <a class="btn btn-dark" href="tel:0226498989">전화 걸기 02-2649-8989</a>
     </nav>
-    <a class="icon-call" href="tel:0226498989" aria-label="전화 걸기">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A5DB5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-    </a>
   </div>
 </header>
 
